@@ -9,8 +9,8 @@ function App() {
 
   return (
     <>
-      <h1>Changes by branch - Feature</h1>
-      <h2>Second Heading</h2>
+      Changes by branch - Feature 
+      Second Heading
     </>
   )
 }
