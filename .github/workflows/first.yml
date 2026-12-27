@@ -43,6 +43,10 @@ jobs:
     build-job:
         needs: [lint-job, test-job]
         runs-on: ubuntu-latest
+        env:
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+
         steps:
             - name: Checkout Code on Ubuntu
               uses: actions/checkout@v4
@@ -66,15 +70,25 @@ jobs:
                 path: dist
                 retention-days: 3
 
-    deploy-job:
-        needs: [lint-job, test-job, build-job]
-        runs-on: ubuntu-latest
-        steps:
-            - name: Checkout Code on Ubuntu
-              uses: actions/checkout@v4
-              
             - name: "Install Vercel CI"
               run: npm install -g vercel
 
             - name: "Deploy on Vercel"
-              run: vercel --prod --yes --token=${{secrets.Vercel_Token}}
+              run: vercel deploy dist --prod --yes --token=${{secrets.Vercel_Token}}
+
+
+                
+    # Build here, just deploy dist folder on vercel 
+    # Build on Vercel Area
+    # deploy-job:
+    #     needs: [lint-job, test-job, build-job]
+    #     runs-on: ubuntu-latest
+    #     steps:
+    #         - name: Checkout Code on Ubuntu
+    #           uses: actions/checkout@v4
+              
+    #         - name: "Install Vercel CI"
+    #           run: npm install -g vercel
+
+    #         - name: "Deploy on Vercel"
+    #           run: vercel --prod --yes --token=${{secrets.Vercel_Token}}
