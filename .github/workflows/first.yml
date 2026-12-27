@@ -21,6 +21,9 @@ jobs:
 
             - name: Run Lint
               run: npm run lint
+            
+            - name: Run Test
+              run: npm run test
 
             - name: Make React Build
               run: npm run build
